@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="nav">
+  <a href="/">Home</a>
+  <a href="{{ basePath }}/logout">Logout</a>
+</div>
+<h1>Welcome, {{ username }}</h1>
+<p>You are logged in.</p>
+<a href="{{ basePath }}/logout" class="btn-block btn-danger">Log Out</a>
+{% endblock %}

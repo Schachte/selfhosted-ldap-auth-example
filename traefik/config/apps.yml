@@ -1,0 +1,31 @@
+http:
+  routers:
+    main-app:
+      rule: "Host(`localhost`) && PathPrefix(`/`)"
+      entryPoints: [web]
+      priority: 1
+      middlewares: [forward-auth]
+      service: protected-microservice
+
+    app-9500:
+      rule: "Host(`localhost`)"
+      entryPoints: [app1]
+      middlewares: [forward-auth]
+      service: protected-microservice
+
+    app-9501:
+      rule: "Host(`localhost`)"
+      entryPoints: [app2]
+      middlewares: [forward-auth]
+      service: whoami
+
+  services:
+    protected-microservice:
+      loadBalancer:
+        servers:
+          - url: "http://protected-microservice:8080"
+
+    whoami:
+      loadBalancer:
+        servers:
+          - url: "http://another-app:80"

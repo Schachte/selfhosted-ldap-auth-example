@@ -1,0 +1,24 @@
+api:
+  dashboard: true
+  insecure: true
+
+log:
+  level: INFO
+
+entryPoints:
+  web:
+    address: ":80"
+  app1:
+    address: ":9500"
+  app2:
+    address: ":9501"
+  lldap:
+    address: ":17170"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: auth_public
+  file:
+    directory: /etc/traefik/config
+    watch: true

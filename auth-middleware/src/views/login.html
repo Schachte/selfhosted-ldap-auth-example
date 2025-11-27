@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="nav">
+  <a href="/">Home</a>
+  <a href="{{ basePath }}/login" class="active">Login</a>
+  <a href="{{ basePath }}/register">Register</a>
+</div>
+<h1>Login</h1>
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<form method="POST" action="{{ basePath }}/login">
+  {% if redirect %}
+  <input type="hidden" name="redirect" value="{{ redirect }}">
+  {% endif %}
+  <div class="form-group">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required autofocus>
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+  </div>
+  <button type="submit">Sign In</button>
+</form>
+<div class="link">
+  Don't have an account? <a href="{{ basePath }}/register">Register</a>
+</div>
+{% endblock %}

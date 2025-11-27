@@ -1,0 +1,15 @@
+http:
+  middlewares:
+    forward-auth:
+      forwardAuth:
+        address: "http://auth-middleware:3000/verify"
+        trustForwardHeader: true
+        authResponseHeaders:
+          - "X-Auth-User"
+          - "X-Auth-Email"
+          - "X-Auth-Groups"
+
+    strip-auth-prefix:
+      stripPrefix:
+        prefixes:
+          - "/auth"

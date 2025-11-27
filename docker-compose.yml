@@ -1,0 +1,68 @@
+services:
+  traefik:
+    image: traefik:v3.2
+    container_name: traefik
+    ports:
+      - "80:80"
+      - "8080:8080"
+      - "9500:9500"
+      - "9501:9501"
+      - "17170:17170"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./traefik/config:/etc/traefik/config:ro
+    networks: [public, auth-net, protected-net]
+
+  lldap:
+    image: lldap/lldap:stable
+    container_name: lldap
+    environment:
+      - LLDAP_JWT_SECRET=${LLDAP_JWT_SECRET:-super-secret-jwt-key-change-me}
+      - LLDAP_KEY_SEED=${LLDAP_KEY_SEED:-random-seed-for-key-generation}
+      - LLDAP_LDAP_USER_PASS=${LLDAP_ADMIN_PASSWORD:-adminpass}
+      - LLDAP_LDAP_BASE_DN=${LDAP_BASE_DN:-dc=example,dc=com}
+    volumes:
+      - lldap_data:/data
+    networks: [auth-net]
+
+  auth-middleware:
+    build: ./auth-middleware
+    container_name: auth-middleware
+    environment:
+      - JWT_SECRET=${JWT_SECRET:-your-jwt-secret-change-me-in-production}
+      - LDAP_URL=ldap://lldap:3890
+      - LDAP_BASE_DN=${LDAP_BASE_DN:-dc=example,dc=com}
+      - LOGIN_URL=http://localhost/auth/login
+      - BASE_PATH=/auth
+      - NODE_ENV=development
+      - LLDAP_ADMIN_PASSWORD=${LLDAP_ADMIN_PASSWORD:-adminpass}
+      - LLDAP_URL=http://lldap:17170
+    depends_on: [lldap]
+    networks: [auth-net, public]
+
+  protected-microservice:
+    build: ./protected-microservice
+    container_name: protected-microservice
+    environment:
+      - NODE_ENV=development
+    depends_on: [auth-middleware]
+    networks: [protected-net]
+
+  another-app:
+    image: traefik/whoami
+    container_name: another-app
+    networks: [protected-net]
+
+volumes:
+  lldap_data:
+
+networks:
+  public:
+    driver: bridge
+  auth-net:
+    driver: bridge
+    internal: true
+  protected-net:
+    driver: bridge
+    internal: true

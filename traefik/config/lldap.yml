@@ -1,0 +1,12 @@
+http:
+  routers:
+    lldap-admin:
+      rule: "Host(`localhost`)"
+      entryPoints: [lldap]
+      service: lldap
+
+  services:
+    lldap:
+      loadBalancer:
+        servers:
+          - url: "http://lldap:17170"

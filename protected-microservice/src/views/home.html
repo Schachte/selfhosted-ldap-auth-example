@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Welcome, {{ user }}!</h1>
+      <p>You are authenticated.</p>
+      <div class="info">
+        <div class="row"><span class="label">User</span><span class="value">{{ user }}</span></div>
+        <div class="row"><span class="label">Email</span><span class="value">{{ email }}</span></div>
+        <div class="row"><span class="label">Groups</span><span class="value">{{ groups }}</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Navigation</h2>
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/api/whoami" class="secondary">API: /api/whoami</a>
+        <a href="/auth/login">Auth: Login</a>
+        <a href="/auth/register">Auth: Register</a>
+        <a href="/auth/logout?redirect=/" class="danger">Logout</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Protected Apps</h2>
+      <div class="links">
+        <a href="http://localhost:9500/">App 1 (port 9500)</a>
+        <a href="http://localhost:9501/">App 2 (port 9501)</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
